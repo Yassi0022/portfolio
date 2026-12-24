@@ -8,7 +8,7 @@ export interface SkillCategory {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'data',
-    label: 'Data & People Analytics',
+    label: 'Data Science & People Analytics',
     description:
       'Workforce and business analytics: SQL modeling, statistical analysis, A/B testing and dashboards people can act on.',
     skills: ['Python', 'SQL', 'pandas', 'Statistics', 'A/B Testing', 'Power BI', 'Excel'],

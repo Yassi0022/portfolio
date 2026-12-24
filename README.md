@@ -1,4 +1,4 @@
-# Yassine Hatouf — People Analytics, Data Science & Software Development
+# Yassine Hatouf — Data Science, People Analytics & Software Development
 
 Personal portfolio of **Yassine Hatouf**: Software Developer Intern in Palermo, MSc in HR Psychology (Sapienza University of Rome), Computer Engineering student (AI & Data Science).
 

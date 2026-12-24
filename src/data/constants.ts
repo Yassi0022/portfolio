@@ -2,9 +2,9 @@ export type ProjectType = 'fullstack' | 'data-science' | 'ml';
 
 export const SITE_CONFIG = {
   name: 'Yassine Hatouf',
-  title: 'People Analytics, Data Science & Software Development',
+  title: 'Data Science, People Analytics & Software Development',
   description:
-    'Software Developer Intern in Palermo. MSc in HR Psychology (Sapienza), Computer Engineering student. People analytics, data science and software development with Python, SQL and Java.',
+    'Software Developer Intern in Palermo. MSc in HR Psychology (Sapienza), Computer Engineering student. Data science, people analytics and software development with Python, SQL and Java.',
   url: 'https://yassi0022.github.io/portfolio',
   github: 'https://github.com/Yassi0022',
   linkedin: 'https://www.linkedin.com/in/yassine-hatouf',
