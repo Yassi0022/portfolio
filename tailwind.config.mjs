@@ -4,19 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        page: '#F7F8F5',
+        page: '#F6F7F3',
         surface: '#FFFFFF',
         'surface-subtle': '#F1F2EE',
-        ink: '#17211B',
-        'ink-secondary': '#536158',
-        'ink-muted': '#8D9A94',
+        ink: '#14201A',
+        'ink-secondary': '#45564C',
+        'ink-muted': '#5F7065',
         border: '#DDE4DC',
         'border-subtle': '#EBEDE8',
         'accent-green': '#1F6B50',
         'accent-sage': '#A8C3AE',
         'accent-amber': '#D99A3D',
         'accent-amber-soft': '#F0E5C0',
-        'dark-section': '#17352A',
+        'dark-section': '#123128',
         'dark-section-text': '#E8F0EC',
       },
       fontFamily: {

@@ -4,9 +4,9 @@ import { PROJECTS } from '@/data/projects';
 ---
 
 <Layout
-  title="Case Studies & Engineering Projects | Yassine Hatouf"
-  description="Technical case studies spanning ML pipelines, full-stack Java/React systems, and predictive data science with verified benchmarks and reproducible engineering workflows."
-  image="/portfolio/images/og-image.svg"
+  title="Selected Work — Yassine Hatouf"
+  description="Selected work by Yassine Hatouf: HobbyBuddy live full-stack platform, HR Attrition people analytics, and California Housing ML with FastAPI serving."
+  image="/portfolio/images/og-image.png"
 >
   <header class="pt-32 pb-12 lg:pt-36 lg:pb-16 max-w-content mx-auto px-6 lg:px-10">
     <a href="/portfolio/" class="inline-flex items-center gap-2 text-sm text-ink-muted hover:text-accent-green mb-6 transition-colors font-medium">
@@ -15,12 +15,12 @@ import { PROJECTS } from '@/data/projects';
       </svg>
       Back to overview
     </a>
-    <p class="label-eyebrow mb-3">Case Studies</p>
+    <p class="label-eyebrow">Selected Work</p>
     <h1 class="font-display text-4xl lg:text-5xl font-bold text-ink tracking-tight mb-4">
-      Selected engineering systems & pipelines
+      Products and models, with the receipts
     </h1>
     <p class="text-lg text-ink-secondary max-w-3xl leading-relaxed">
-      Detailed case studies covering ML pipelines and MLOps, full-stack application architecture, predictive modeling, and data science — documented with real code, verified benchmark metrics, and explicit limitations.
+      A live full-stack product, a people-analytics model and an ML pipeline — documented with real code, declared datasets, verified metrics and explicit limitations.
     </p>
   </header>
 
@@ -32,7 +32,7 @@ import { PROJECTS } from '@/data/projects';
             <div class="flex items-center gap-2 mb-4">
               <span class="w-2 h-2 rounded-full bg-accent-green" aria-hidden="true"></span>
               <span class="text-xs font-mono font-semibold uppercase tracking-wider text-ink-muted">
-                {project.type.toUpperCase()}
+                {project.badge}
               </span>
             </div>
             <h2 class="font-display text-2xl font-bold text-ink mb-3">{project.title}</h2>

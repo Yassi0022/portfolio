@@ -1,5 +1,5 @@
 ---
-import { SOCIAL_LINKS, SITE_CONFIG } from '@/data/constants';
+import { SITE_CONFIG } from '@/data/constants';
 ---
 
 <footer class="border-t border-border bg-page" aria-label="Footer">
@@ -8,7 +8,7 @@ import { SOCIAL_LINKS, SITE_CONFIG } from '@/data/constants';
       <div>
         <a href="/portfolio/" class="inline-block font-display text-xl font-bold text-ink mb-4 hover:text-accent-green transition-colors" aria-label="Homepage">{SITE_CONFIG.name}</a>
         <p class="text-sm text-ink-secondary leading-relaxed max-w-md">
-          Data science, software engineering, and applied machine learning. Building reliable systems and turning complex problems into clear, useful solutions.
+          People analytics, data science and software development. MSc in HR Psychology, Computer Engineering in progress — based in Palermo, open to Italy and Europe.
         </p>
       </div>
 
@@ -16,8 +16,9 @@ import { SOCIAL_LINKS, SITE_CONFIG } from '@/data/constants';
         <h3 class="font-display text-base font-bold text-ink mb-4">Navigation</h3>
         <nav aria-label="Footer links">
           <ul class="space-y-2 text-sm">
-            <li><a href="/portfolio/" class="text-ink-secondary hover:text-ink transition-colors">About</a></li>
-            <li><a href="/portfolio/#projects" class="text-ink-secondary hover:text-ink transition-colors">Case Studies</a></li>
+            <li><a href="/portfolio/#profile" class="text-ink-secondary hover:text-ink transition-colors">About</a></li>
+            <li><a href="/portfolio/#experience" class="text-ink-secondary hover:text-ink transition-colors">Experience &amp; Education</a></li>
+            <li><a href="/portfolio/#projects" class="text-ink-secondary hover:text-ink transition-colors">Selected Work</a></li>
             <li><a href="/portfolio/#skills" class="text-ink-secondary hover:text-ink transition-colors">Skills</a></li>
             <li><a href="/portfolio/#contact" class="text-ink-secondary hover:text-ink transition-colors">Contact</a></li>
           </ul>
@@ -30,6 +31,7 @@ import { SOCIAL_LINKS, SITE_CONFIG } from '@/data/constants';
           <li><a href="mailto:yassinehatouf@gmail.com" class="text-ink-secondary hover:text-ink transition-colors">yassinehatouf@gmail.com</a></li>
           <li><a href={SITE_CONFIG.github} target="_blank" rel="noopener noreferrer" class="text-ink-secondary hover:text-ink transition-colors">GitHub</a></li>
           <li><a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" class="text-ink-secondary hover:text-ink transition-colors">LinkedIn</a></li>
+          <li><a href={SITE_CONFIG.cv} download class="text-ink-secondary hover:text-ink transition-colors">Download CV (PDF)</a></li>
         </ul>
       </div>
     </div>

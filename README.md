@@ -1,31 +1,27 @@
-# Yassine Hatouf — Technical Portfolio
+# Yassine Hatouf — People Analytics, Data Science & Software Development
 
-Technical portfolio focused on **Data Science, Machine Learning, Backend Development, and Data Analytics**.
+Personal portfolio of **Yassine Hatouf**: Software Developer Intern in Palermo, MSc in HR Psychology (Sapienza University of Rome), Computer Engineering student (AI & Data Science).
 
-Built with **Astro, React, TypeScript, and Tailwind CSS**, and deployed with **GitHub Pages via GitHub Actions**.
+Built with **Astro, TypeScript and Tailwind CSS**, deployed to **GitHub Pages**.
 
-## Featured projects
+## Live portfolio
 
-1. **California Housing ML** — regression project using Python, XGBoost, FastAPI, and Docker.
-2. **HR Attrition Analysis** — predictive analytics and workforce analysis using Python, scikit-learn, and Power BI.
-3. **HobbyBuddy** — full-stack matching platform combining Spring Boot, FastAPI, MySQL, authentication, and real-time communication.
+https://yassi0022.github.io/portfolio/
 
-## Portfolio features
+## Selected work
 
-- Technical project case studies
-- Interactive skills visualization across Backend, Data Engineering, Machine Learning, and DevOps
-- GitHub project integration
-- Responsive UI and accessible semantic HTML
-- Astro static generation with React islands for interactive components
-- GitHub Actions deployment to GitHub Pages
+1. **HobbyBuddy** — live full-stack social platform (Spring Boot 3, React, JWT, WebSocket-STOMP, TiDB): https://hobbybuddy.vercel.app
+2. **HR Attrition Analysis** — people analytics on the 1,470-record IBM HR benchmark (logistic regression ROC-AUC 0.80, Random Forest 0.784).
+3. **California Housing ML** — XGBoost regression with FastAPI serving and Docker.
+4. **Olist Delivery-Delay Prediction** — analytics and XGBoost delay-risk model on ~99,400 e-commerce orders, with a Streamlit dashboard.
+
+Every metric on the site is traceable to a public repository or a declared benchmark dataset.
 
 ## Tech stack
 
-- **Frontend:** Astro, React, TypeScript, Tailwind CSS
-- **Data / ML:** Python, pandas, scikit-learn, XGBoost
-- **Backend:** Java, Spring Boot, FastAPI
-- **DevOps:** Git, GitHub, GitHub Actions, Docker
-- **Deployment:** GitHub Pages
+- **Site:** Astro, TypeScript, Tailwind CSS
+- **Data / ML:** Python, SQL, pandas, scikit-learn, XGBoost, Power BI
+- **Software:** Java, Spring Boot, REST APIs, MySQL, Docker, Git
 
 ## Development
 
@@ -41,11 +37,8 @@ npm run build
 npm run preview
 ```
 
-## Live portfolio
-
-https://yassi0022.github.io/
-
 ## Author
 
-**Yassine Hatouf**  
+**Yassine Hatouf**
 GitHub: https://github.com/Yassi0022
+LinkedIn: https://www.linkedin.com/in/yassine-hatouf

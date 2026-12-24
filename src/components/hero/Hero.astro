@@ -1,75 +1,111 @@
 ---
+import { SITE_CONFIG } from '@/data/constants';
+
+const pillars = [
+  {
+    title: 'People Analytics & Data Science',
+    text: 'Workforce analytics, predictive modeling, statistical analysis and dashboards that HR and business teams can actually use.',
+    icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+  },
+  {
+    title: 'Machine Learning',
+    text: 'XGBoost, scikit-learn, SHAP explainability and Optuna tuning, evaluated honestly on declared benchmark datasets.',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+  },
+  {
+    title: 'Software Development',
+    text: 'Java (Spring Boot) and Python APIs, REST architecture, SQL data modeling, Docker and CI.',
+    icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
+  },
+];
+
+const highlights = [
+  { value: 'Live product', label: 'HobbyBuddy — full-stack platform in production' },
+  { value: '99,400 orders', label: 'Olist delivery-delay analytics · XGBoost ROC-AUC 0.76' },
+  { value: '0.80 ROC-AUC', label: 'HR Attrition (logistic regression) — IBM benchmark dataset' },
+];
 ---
 
-<section id="hero" class="relative pt-24 lg:pt-32 pb-12 lg:pb-16 bg-page" aria-label="Introduction">
-  <div class="max-w-content mx-auto px-6 lg:px-10">
-    <div class="max-w-4xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-accent-green/10 text-accent-green mb-6 border border-accent-green/20">
-        <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse" aria-hidden="true"></span> SOFTWARE · BACKEND · DATA · MACHINE LEARNING
+<section id="hero" class="hero-shell" aria-label="Introduction">
+  <div class="max-w-content mx-auto px-6 lg:px-10 pt-14 pb-16 lg:pt-20 lg:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div class="lg:col-span-8 reveal">
+        <p class="font-display text-sm font-bold tracking-wide text-ink mb-3">Yassine Hatouf</p>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-accent-green/10 text-accent-green mb-6 border border-accent-green/25">
+          <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse" aria-hidden="true"></span>
+          People Analytics · Data Science · Software Development
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.05] tracking-tight mb-6">
+          People analytics and data science, <span class="text-accent-green">built with real software.</span>
+        </h1>
+
+        <p class="text-lg lg:text-xl text-ink-secondary leading-relaxed mb-4 max-w-3xl">
+          Software Developer Intern in Palermo, with an MSc in HR Psychology from Sapienza University of Rome and a Computer Engineering degree in progress (AI &amp; Data Science). I build data products and backend systems in Python, SQL and Java.
+        </p>
+        <p class="text-base lg:text-lg text-ink-secondary leading-relaxed mb-9 max-w-3xl">
+          My edge: I understand the people behind the data — thesis research on people analytics and organizational well-being, applied to predictive models, dashboards and production code.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="#projects" class="btn-primary">View selected work</a>
+          <a href={SITE_CONFIG.cv} download class="btn-secondary">Download CV (PDF)</a>
+          <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" class="btn-ghost">LinkedIn ↗</a>
+          <a href={SITE_CONFIG.github} target="_blank" rel="noopener noreferrer" class="btn-ghost">GitHub ↗</a>
+        </div>
       </div>
 
-      <h1 class="section-heading mb-6 leading-[1.08] tracking-tight">Building practical software, backend systems, and data products.</h1>
-
-      <p class="text-lg lg:text-xl text-ink-secondary leading-relaxed mb-4 max-w-3xl">Computer engineering student working with Java, Python, SQL, APIs, and machine learning. I build backend services, reproducible data workflows, and applications for concrete problems.</p>
-      <p class="text-base text-ink-secondary leading-relaxed mb-8 max-w-3xl">Background in work and organizational psychology, applied selectively to organizational data and HR technology.</p>
-
-      <div class="flex flex-wrap items-center gap-4 mb-12">
-        <a href="#projects" class="btn-primary">Explore case studies</a>
-        <a href="#verified-projects" class="btn-secondary">Selected repositories</a>
-        <a href="#contact" class="text-sm font-medium text-ink hover:text-accent-green transition-colors px-2 py-2">Get in touch →</a>
-      </div>
-
-      <!-- Core technical pillars -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12" aria-label="Core technical domains">
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-green/10 flex items-center justify-center text-accent-green mb-3">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4l4 4"/></svg>
+      <aside class="lg:col-span-4 reveal" aria-label="Profile summary">
+        <div class="profile-card">
+          <img
+            src="/portfolio/images/profile.jpg"
+            alt="Portrait of Yassine Hatouf"
+            width="320"
+            height="320"
+            class="w-full aspect-square object-cover rounded-2xl"
+            loading="eager"
+          />
+          <div class="pt-5">
+            <p class="font-display text-lg font-bold text-ink leading-snug">Software Developer Intern</p>
+            <p class="text-sm text-ink-secondary mt-1">People Analytics &amp; Data Science</p>
+            <ul class="mt-4 space-y-2 text-sm text-ink-secondary">
+              <li class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse shrink-0" aria-hidden="true"></span>
+                Open to data &amp; software roles — Italy / Europe
+              </li>
+              <li>Based in Palermo · English B1, working toward B2</li>
+            </ul>
+            <div class="flex flex-wrap gap-1.5 mt-5" aria-label="Core skills">
+              {['Python', 'SQL', 'Machine Learning', 'Java'].map((s) => (
+                <span class="chip">{s}</span>
+              ))}
+            </div>
           </div>
-          <h3 class="font-display text-base font-bold text-ink mb-2">Software & Backend Engineering</h3>
-          <p class="text-xs text-ink-secondary leading-relaxed">Java (Spring Boot), Python APIs (FastAPI), REST architecture, MySQL, Redis caching, Docker containerization, and clean OOP design.</p>
         </div>
-
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-amber/10 flex items-center justify-center text-accent-amber mb-3">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          </div>
-          <h3 class="font-display text-base font-bold text-ink mb-2">Machine Learning & ML pipelines</h3>
-          <p class="text-xs text-ink-secondary leading-relaxed">XGBoost, Scikit-learn, Optuna hyperparameter tuning, MLflow experiment tracking, SHAP interpretability, and automated validation gates.</p>
-        </div>
-
-        <div class="bg-surface border border-border rounded-2xl p-6 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-sage/10 flex items-center justify-center text-accent-sage mb-3">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-          </div>
-          <h3 class="font-display text-base font-bold text-ink mb-2">Data Products & Analytics</h3>
-          <p class="text-xs text-ink-secondary leading-relaxed">Reproducible data pipelines, SQL relational modeling, statistical data analysis, exploratory reporting, and domain-informed organizational analytics.</p>
-        </div>
-      </div>
-
-      <!-- Verified technical highlights -->
-      <div class="pt-6 border-t border-border flex flex-wrap gap-8 text-sm" aria-label="Verified benchmarks">
-        <div>
-          <span class="block font-display text-2xl font-bold text-ink">0.91</span>
-          <span class="text-xs text-ink-muted">ROC-AUC — HR Attrition predictive benchmark</span>
-        </div>
-        <div>
-          <span class="block font-display text-2xl font-bold text-ink">0.87</span>
-          <span class="text-xs text-ink-muted">R² Score — California Housing ML pipeline</span>
-        </div>
-        <div>
-          <span class="block font-display text-2xl font-bold text-ink">Spring Boot + React</span>
-          <span class="text-xs text-ink-muted">Full-stack architecture — HobbyBuddy platform</span>
-        </div>
-      </div>
+      </aside>
     </div>
-  </div>
 
-  <div class="hidden lg:block absolute top-24 right-16 w-64 h-64 opacity-[0.05] pointer-events-none" aria-hidden="true">
-    <svg viewBox="0 0 200 200" fill="none" stroke="#1F6B50" stroke-width="1.5">
-      <circle cx="100" cy="100" r="80" />
-      <circle cx="100" cy="100" r="50" />
-      <line x1="100" y1="20" x2="100" y2="180" />
-      <line x1="20" y1="100" x2="180" y2="100" />
-    </svg>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-14 lg:mt-16" aria-label="Core domains">
+      {pillars.map((p) => (
+        <article class="card-hover bg-surface border border-border rounded-2xl p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-accent-green/10 flex items-center justify-center text-accent-green mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={p.icon} />
+            </svg>
+          </div>
+          <h2 class="font-display text-lg font-bold text-ink mb-2">{p.title}</h2>
+          <p class="text-sm text-ink-secondary leading-relaxed">{p.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <dl class="mt-10 pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-6" aria-label="Selected highlights">
+      {highlights.map((h) => (
+        <div>
+          <dt class="font-display text-2xl lg:text-[1.7rem] font-bold text-ink">{h.value}</dt>
+          <dd class="text-sm text-ink-muted mt-1 leading-relaxed">{h.label}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

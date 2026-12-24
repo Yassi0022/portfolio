@@ -8,48 +8,61 @@ interface Props {
 }
 const { title, description, image, url, type = 'website' } = Astro.props;
 
-const siteTitle = 'Yassine Hatouf — People Analytics, Data Science & Software Development';
 const siteUrl = 'https://yassi0022.github.io/portfolio';
-const defaultImage = '/portfolio/images/og-image.svg';
-const twitterHandle = '@yassi_dev';
+const defaultImage = 'https://yassi0022.github.io/portfolio/images/og-image.png';
+const ogImage = image
+  ? image.startsWith('http')
+    ? image
+    : `https://yassi0022.github.io${image}`
+  : defaultImage;
+const canonical = url || siteUrl;
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Yassine Hatouf',
-  alternateName: 'Yassi',
   jobTitle: 'Software Developer Intern — People Analytics and Data Science',
   url: siteUrl,
+  email: 'yassinehatouf@gmail.com',
+  address: { '@type': 'PostalAddress', addressLocality: 'Palermo', addressCountry: 'IT' },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Sapienza University of Rome' },
+    { '@type': 'CollegeOrUniversity', name: 'eCampus University' },
+  ],
   sameAs: [
     'https://github.com/Yassi0022',
     'https://www.linkedin.com/in/yassine-hatouf',
   ],
   knowsAbout: [
-    'Data Science', 'Machine Learning', 'Software Engineering', 'Backend Development',
-    'Python', 'SQL', 'Data Pipelines', 'MLOps', 'XGBoost', 'SHAP', 'Statistics', 'Visualization',
-    'HR Analytics', 'Organizational Psychology', 'Predictive Modeling',
-  ]
+    'People Analytics', 'Data Science', 'Data Analysis', 'Machine Learning',
+    'Software Development', 'Python', 'SQL', 'Java', 'Spring Boot',
+    'pandas', 'scikit-learn', 'XGBoost', 'Power BI', 'Statistics',
+    'Organizational Psychology', 'Predictive Modeling',
+  ],
 };
 ---
 
-<title>{title} | {siteTitle}</title>
+<title>{title}</title>
 <meta name="description" content={description} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="author" content="Yassine Hatouf" />
 
 <meta property="og:type" content={type} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={image ? `/portfolio${image}` : defaultImage} />
-<meta property="og:url" content={url || siteUrl} />
-<meta property="og:site_name" content={siteTitle} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Yassine Hatouf — People Analytics, Data Science & Software Development" />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content="Yassine Hatouf" />
+<meta property="og:locale" content="en_GB" />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content={twitterHandle} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={image ? `/portfolio${image}` : defaultImage} />
+<meta name="twitter:image" content={ogImage} />
 
-<link rel="canonical" href={url || siteUrl} />
+<link rel="canonical" href={canonical} />
 <link rel="sitemap" href="/portfolio/sitemap.xml" />
-<link rel="robots" href="/portfolio/robots.txt" />
 
 <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />

@@ -1,24 +1,28 @@
+export type ProjectType = 'fullstack' | 'data-science' | 'ml';
+
 export const SITE_CONFIG = {
   name: 'Yassine Hatouf',
-  title: 'Software Developer · Backend & Data Science',
-  description: 'Computer engineering student building backend systems, ML pipelines, data products, and APIs in Python, Java, and SQL.',
+  title: 'People Analytics, Data Science & Software Development',
+  description:
+    'Software Developer Intern in Palermo. MSc in HR Psychology (Sapienza), Computer Engineering student. People analytics, data science and software development with Python, SQL and Java.',
   url: 'https://yassi0022.github.io/portfolio',
   github: 'https://github.com/Yassi0022',
   linkedin: 'https://www.linkedin.com/in/yassine-hatouf',
   email: 'yassinehatouf@gmail.com',
-  ogImage: '/portfolio/images/og-image.svg',
+  ogImage: '/portfolio/images/og-image.png',
+  cv: '/portfolio/Yassine_Hatouf_CV_2026.pdf',
 };
+
+export const SOCIAL_LINKS = [
+  { label: 'GitHub', href: SITE_CONFIG.github },
+  { label: 'LinkedIn', href: SITE_CONFIG.linkedin },
+  { label: 'Email', href: `mailto:${SITE_CONFIG.email}` },
+];
 
 export const NAV_ITEMS = [
   { label: 'About', href: '/portfolio/#profile' },
-  { label: 'Case Studies', href: '/portfolio/#projects' },
-  { label: 'Repositories', href: '/portfolio/#verified-projects' },
+  { label: 'Experience', href: '/portfolio/#experience' },
+  { label: 'Work', href: '/portfolio/#projects' },
   { label: 'Skills', href: '/portfolio/#skills' },
   { label: 'Contact', href: '/portfolio/#contact' },
 ];
-
-export const SKILL_CATEGORIES = [
-  { id: 'engineering', label: 'Software Engineering', color: 'accent-green', icon: 'code' },
-  { id: 'ml', label: 'Machine Learning', color: 'accent-amber', icon: 'brain' },
-  { id: 'data', label: 'Data & Visualization', color: 'accent-sage', icon: 'chart' },
-] as const;

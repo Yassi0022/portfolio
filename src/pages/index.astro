@@ -4,343 +4,290 @@ import Hero from '@/components/hero/Hero.astro';
 import ProjectsSection from '@/components/projects/ProjectsSection.astro';
 import SkillsSection from '@/components/skills/SkillsSection.astro';
 import ContactSection from '@/components/contact/ContactSection.astro';
+import { SITE_CONFIG } from '@/data/constants';
+
+const timeline = [
+  {
+    role: 'Software Developer Intern — Enterprise consulting, Palermo',
+    period: 'Dec 2026 – present',
+    kind: 'Experience',
+    text: 'Enterprise software development in a consulting team; building toward data and Python work.',
+  },
+  {
+    role: 'MSc, Psychology of Human Resources — Sapienza University of Rome',
+    period: '2026',
+    kind: 'Education',
+    text: 'Thesis: People Analytics and Organizational Well-Being in the Digital Age — quantitative Job Demands–Resources model on 318 workers, two waves, Python hierarchical regression and moderation analysis.',
+  },
+  {
+    role: 'BSc, Computer Engineering (AI & Data Science) — eCampus University',
+    period: 'In progress',
+    kind: 'Education',
+    text: 'Second degree in progress, AI & Data Science curriculum: algorithms, databases, and the engineering foundations behind the data work.',
+  },
+  {
+    role: 'AI & Data Specialist — Develhope',
+    period: '2026',
+    kind: 'Certification',
+    text: 'Python, SQL, data manipulation, machine learning and agentic applications.',
+  },
+  {
+    role: 'HR Data Analyst Intern — Happy Coaching & Counseling APS, Rome',
+    period: '2025',
+    kind: 'Experience',
+    text: 'HR data analysis internship: workforce data, reporting and applied organizational research.',
+  },
+];
+
+const repositories = [
+  {
+    badge: 'Data Analytics · ML · Streamlit',
+    title: 'Olist Delivery-Delay Prediction',
+    text: 'End-to-end analytics on ~99,400 Olist e-commerce orders: delayed orders are 6.66% of the total but cut review scores from 4.29 to 2.27 stars. XGBoost delay-risk model (ROC-AUC 0.76, 62% of real delays captured) behind an interactive Streamlit dashboard with KPI and logistics views.',
+    stack: 'Python · SQL · XGBoost · Streamlit',
+    href: 'https://github.com/Yassi0022/olist-delay-prediction',
+  },
+  {
+    badge: 'Python · Java · Pipeline',
+    title: 'JobMarketRadar',
+    text: 'Labor-market intelligence pipeline: Python ingests job postings from Adzuna, a Java service persists them to MySQL, and report generators produce HTML/CSV market summaries for salary and demand analysis.',
+    stack: 'Python · Java · MySQL',
+    href: 'https://github.com/Yassi0022/JobMarketRadar',
+  },
+  {
+    badge: 'GitHub',
+    title: 'All Public Repositories',
+    text: 'Commit histories, READMEs, Dockerfiles and ongoing experiments — the source behind every claim on this page.',
+    stack: '@Yassi0022',
+    href: 'https://github.com/Yassi0022',
+  },
+];
 ---
 
 <Layout
-  title="Yassine Hatouf — Software Developer, Backend & Data Science Portfolio"
-  description="Computer engineering student building backend systems, data pipelines, ML models, and APIs. Practical software with Python, Java, and SQL."
-  image="/portfolio/images/og-image.svg"
+  title="Yassine Hatouf — People Analytics, Data Science & Software Development"
+  description={SITE_CONFIG.description}
+  image="/portfolio/images/og-image.png"
 >
   <Hero />
 
-  <!-- About & Profile Section -->
+  <!-- About -->
   <section id="profile" class="section-padding bg-surface-subtle" aria-labelledby="profile-heading">
     <div class="max-w-content mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div class="lg:col-span-7">
-          <p class="label-eyebrow mb-3">About</p>
-          <h2 id="profile-heading" class="font-display text-2xl lg:text-3xl font-bold text-ink mb-5">
-            Engineering, data, and applied analytical thinking.
+          <p class="label-eyebrow">About</p>
+          <h2 id="profile-heading" class="section-heading">
+            Two backgrounds, one direction: people analytics and data science.
           </h2>
-          <div class="space-y-4 text-ink-secondary leading-relaxed">
+          <div class="space-y-5 text-ink-secondary text-base lg:text-lg leading-relaxed">
             <p>
-              I am a computer engineering student and data developer focused on backend engineering, applied machine learning, data pipelines, and practical software solutions. I develop reproducible analyses, robust APIs, and structured data architectures designed to make complex systems useful and reliable.
+              I work as a Software Developer Intern and study Computer Engineering (AI &amp; Data Science). Before that, I completed an MSc in HR Psychology at Sapienza, with a quantitative thesis on people analytics. That combination is deliberate: most data scientists learn the business later; I started from how organizations and people actually work.
             </p>
             <p>
-              My academic background in work and organizational psychology provides a complementary domain perspective for selected projects involving organizational dynamics, HR analytics, and decision support. It strengthens my ability to formulate research questions, interpret high-dimensional workforce data, and communicate technical findings clearly — while keeping the primary focus on engineering rigor.
+              I build end-to-end: SQL data modeling and pipelines, predictive models with honest evaluation, dashboards, and the backend services that put them in front of users — Python, SQL, Java/Spring Boot, pandas, scikit-learn, XGBoost, Power BI.
             </p>
             <p>
-              Currently focused on building backend services, predictive analytics, explainable ML models, and data-driven tooling. I work primarily with Python, Java, SQL, Spring Boot, FastAPI, Pandas, Scikit-learn, XGBoost, and SHAP.
+              Based in Palermo, open to roles across Italy and Europe. English B1, actively working toward B2.
             </p>
           </div>
         </div>
 
-        <aside class="lg:col-span-5 bg-surface border border-border rounded-2xl p-6 lg:p-8 shadow-sm" aria-label="Profile summary">
+        <aside class="lg:col-span-5 card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm" aria-label="Profile summary">
           <div class="flex items-center gap-4 mb-6">
             <img
               src="/portfolio/images/profile.jpg"
-              alt="Yassine Hatouf"
+              alt="Portrait of Yassine Hatouf"
               width="80"
               height="80"
-              class="w-16 h-16 rounded-full object-cover border-2 border-accent-green/20 shadow-sm"
-              loading="eager"
+              class="w-16 h-16 rounded-2xl object-cover border border-border"
+              loading="lazy"
             />
             <div>
-              <h3 class="font-display text-lg font-bold text-ink">Yassine Hatouf</h3>
-              <p class="text-xs text-ink-muted">Computer Engineering · Software & Data Development</p>
-              <div class="flex items-center gap-2 mt-1">
-                <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse" aria-hidden="true"></span>
-                <span class="text-[11px] font-mono text-accent-green font-medium">Open to engineering & data roles</span>
-              </div>
+              <h3 class="font-display text-lg font-bold text-ink leading-tight">Yassine Hatouf</h3>
+              <p class="text-sm text-ink-secondary mt-0.5">Software Developer Intern · People Analytics &amp; Data Science</p>
             </div>
           </div>
-
-          <h4 class="font-display text-sm font-bold text-ink mb-3 uppercase tracking-wider text-xs">Technical Profile</h4>
-          <ul class="space-y-3 text-sm text-ink-secondary mb-6">
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-accent-green mt-2 shrink-0" aria-hidden="true"></span>
-              <span><strong>Backend & Software:</strong> Java (Spring Boot), Python (FastAPI), REST APIs, SQL, Docker, testing.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-accent-green mt-2 shrink-0" aria-hidden="true"></span>
-              <span><strong>Machine Learning &amp; Data Science:</strong> XGBoost, Scikit-learn, Optuna, MLflow experiment tracking, SHAP interpretability.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-accent-green mt-2 shrink-0" aria-hidden="true"></span>
-              <span><strong>Data Engineering:</strong> ETL pipelines, data validation (Great Expectations), feature engineering.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="w-1.5 h-1.5 rounded-full bg-accent-green mt-2 shrink-0" aria-hidden="true"></span>
-              <span><strong>Domain Perspective:</strong> Organizational psychology, psychometrics, survey design, workforce insights.</span>
-            </li>
-          </ul>
-
-          <div class="pt-4 border-t border-border">
-            <p class="text-xs text-ink-muted leading-relaxed">
-              Target roles: Software Developer, Backend Developer, Data Scientist, Data Analyst, Junior ML Engineer.
-            </p>
+          <p class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-accent-green/10 text-accent-green border border-accent-green/25 mb-6">
+            <span class="w-2 h-2 rounded-full bg-accent-green animate-pulse" aria-hidden="true"></span>
+            Open to data &amp; software roles — Italy / Europe
+          </p>
+          <dl class="space-y-4 text-sm">
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">Target roles</dt>
+              <dd class="text-ink-secondary leading-relaxed">Data Scientist, Data Analyst, People Analytics Analyst, Software Developer.</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">Education</dt>
+              <dd class="text-ink-secondary leading-relaxed">MSc HR Psychology, Sapienza (2026) · BSc Computer Engineering, eCampus (in progress)</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mb-1">Languages</dt>
+              <dd class="text-ink-secondary leading-relaxed">Italian (native) · English B1 → B2</dd>
+            </div>
+          </dl>
+          <div class="flex flex-wrap gap-3 mt-7 pt-6 border-t border-border">
+            <a href={SITE_CONFIG.cv} download class="btn-primary text-sm px-5 py-2.5">Download CV (PDF)</a>
+            <a href={SITE_CONFIG.linkedin} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm px-5 py-2.5">LinkedIn ↗</a>
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- Featured Case Studies -->
+  <!-- Experience & Education -->
+  <section id="experience" class="section-padding bg-page" aria-labelledby="experience-heading">
+    <div class="max-w-content mx-auto px-6 lg:px-10">
+      <header class="mb-12 lg:mb-14 max-w-3xl">
+        <p class="label-eyebrow">Experience &amp; Education</p>
+        <h2 id="experience-heading" class="section-heading">The path so far</h2>
+        <p class="text-ink-secondary text-lg leading-relaxed">
+          Psychology first, engineering second, data throughout — each step chosen to make the next one stronger.
+        </p>
+      </header>
+
+      <ol class="timeline">
+        {timeline.map((item) => (
+          <li class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="card-hover bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                <h3 class="font-display text-lg lg:text-xl font-bold text-ink">{item.role}</h3>
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-green whitespace-nowrap">
+                  {item.kind} · {item.period}
+                </p>
+              </div>
+              <p class="text-sm lg:text-base text-ink-secondary leading-relaxed">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <ProjectsSection />
 
-  <!-- Consolidated Verified Repositories Section -->
-  <section id="verified-projects" class="section-padding bg-page" aria-labelledby="verified-heading">
+  <!-- More repositories -->
+  <section id="repositories" class="section-padding bg-surface-subtle" aria-labelledby="repositories-heading">
     <div class="max-w-content mx-auto px-6 lg:px-10">
-      <header class="mb-12 lg:mb-16 max-w-3xl">
-        <p class="label-eyebrow mb-3">Selected Repositories</p>
-        <h2 id="verified-heading" class="font-display text-3xl lg:text-4xl font-bold text-ink mb-4">
-          Software systems & engineering repositories
-        </h2>
-        <p class="text-lg text-ink-secondary leading-relaxed">
-          Beyond the deep-dive case studies above, here are verified open-source repositories demonstrating backend logic, object-oriented design, data pipelines, and applied modeling. Each link points directly to the real GitHub source code.
-        </p>
-      </header>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- HR Management System (Java) -->
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-accent-green/10 text-accent-green">
-                Java · OOP · Backend
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">GestionaleHR-Java</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              Enterprise management backend applying object-oriented design patterns. Models organizational hierarchies, departments, employee contracts, and payroll calculations with structured Java classes (<code class="text-xs">Azienda</code>, <code class="text-xs">Dipendente</code>, <code class="text-xs">Reparto</code>).
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">Java 17 · OOP</span>
-            <a href="https://github.com/Yassi0022/GestionaleHR-Java" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              GitHub Repo →
-            </a>
-          </div>
-        </article>
-
-        <!-- JobMarketRadar -->
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-accent-amber/10 text-accent-amber">
-                Python · Java · Pipeline
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">JobMarketRadar</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              Labor-market intelligence system combining Python automated data ingestion (<code class="text-xs">adzuna_ingest.py</code>, <code class="text-xs">market_report.py</code>) with a Java backend persistence service (<code class="text-xs">App.java</code>, <code class="text-xs">DB.java</code>) for salary tracking and demand analysis.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">Python · Java · SQL</span>
-            <a href="https://github.com/Yassi0022/JobMarketRadar" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              GitHub Repo →
-            </a>
-          </div>
-        </article>
-
-        <!-- LibraryManager-Java -->
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-accent-sage/10 text-accent-sage">
-                Java · Data Structures
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">LibraryManager-Java</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              Catalog indexing and loan management system demonstrating clean code and data structure design. Implements efficient HashMap lookups, borrowing lifecycle tracking, and validation rules in pure Java.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">Java · Collections</span>
-            <a href="https://github.com/Yassi0022/LibraryManager-Java" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              GitHub Repo →
-            </a>
-          </div>
-        </article>
-
-        <!-- Google Play Store Analysis -->
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-ink/5 text-ink">
-                Python · EDA · Analytics
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">GooglePlayStore-Analysis</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              In-depth exploratory data analysis across 10,000+ Android applications. Covers data sanitization, missing value handling, rating sentiment distribution, and monetization correlation studies using Pandas, Matplotlib, and Seaborn.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">Pandas · Seaborn</span>
-            <a href="https://github.com/Yassi0022/GooglePlayStore-Analysis" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              GitHub Repo →
-            </a>
-          </div>
-        </article>
-
-        <!-- Sanremo Predictor -->
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-ink/5 text-ink">
-                Python · Predictive ML
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">sanremo2026-predictor</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              Predictive machine learning pipeline modeling cultural and musical contest rankings using historical performance metrics, social sentiment signals, and feature-engineered ranking models.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">Scikit-learn · Python</span>
-            <a href="https://github.com/Yassi0022/sanremo2026-predictor" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              GitHub Repo →
-            </a>
-          </div>
-        </article>
-
-        <!-- GitHub Profile Hub -->
-        <article class="bg-surface-subtle border border-border rounded-2xl p-6 lg:p-7 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wide bg-accent-green/10 text-accent-green">
-                GitHub Overview
-              </span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-ink mb-2">All Public Repositories</h3>
-            <p class="text-sm text-ink-secondary leading-relaxed mb-4">
-              Explore complete commit histories, README documentation, Dockerfiles, and ongoing experiments directly on GitHub.
-            </p>
-          </div>
-          <div class="pt-4 border-t border-border flex items-center justify-between">
-            <span class="text-xs font-mono text-ink-muted">@Yassi0022</span>
-            <a href="https://github.com/Yassi0022" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline">
-              Explore GitHub Profile →
-            </a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Real Analytical Visual Evidence Section -->
-  <section id="real-evidence" class="section-padding bg-surface-subtle" aria-labelledby="evidence-heading">
-    <div class="max-w-content mx-auto px-6 lg:px-10">
-      <header class="mb-12 lg:mb-16 max-w-3xl">
-        <p class="label-eyebrow mb-3">Empirical Evidence</p>
-        <h2 id="evidence-heading" class="font-display text-3xl lg:text-4xl font-bold text-ink mb-4">
-          Real analytical charts & evaluation outputs
-        </h2>
-        <p class="text-lg text-ink-secondary leading-relaxed">
-          These charts were generated directly by execution scripts from the verified <a href="https://github.com/Yassi0022/HR-Attrition-Analysis" target="_blank" rel="noopener noreferrer" class="underline text-accent-green">HR-Attrition-Analysis</a> repository using the 1,470-record IBM HR benchmark dataset.
-        </p>
-      </header>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <figure class="bg-surface border border-border rounded-2xl shadow-sm">
-          <div class="rounded-t-2xl overflow-hidden">
-            <img
-              src="/portfolio/images/projects/charts/attrition_by_overtime.png"
-              alt="Real chart: attrition rate by overtime status from IBM HR Analytics dataset"
-              class="w-full h-48 object-contain bg-white p-3"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="px-5 py-3 text-xs text-ink-muted bg-surface-subtle border-t border-border rounded-b-2xl">
-            <strong class="text-ink block mb-0.5">Attrition by overtime</strong>
-            From IBM HR dataset, 1,470 records. Employees logging overtime leave at 3× the baseline rate.
-          </figcaption>
-        </figure>
-
-        <figure class="bg-surface border border-border rounded-2xl shadow-sm">
-          <div class="rounded-t-2xl overflow-hidden">
-            <img
-              src="/portfolio/images/projects/charts/feature_importance.png"
-              alt="Real chart: feature importance from Random Forest model"
-              class="w-full h-48 object-contain bg-white p-3"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="px-5 py-3 text-xs text-ink-muted bg-surface-subtle border-t border-border rounded-b-2xl">
-            <strong class="text-ink block mb-0.5">Feature importance (Random Forest)</strong>
-            From <code>models/random_forest.joblib</code> via <code>4b_feature_importance.py</code>. MonthlyIncome, OverTime, and Age are top split drivers.
-          </figcaption>
-        </figure>
-
-        <figure class="bg-surface border border-border rounded-2xl shadow-sm">
-          <div class="rounded-t-2xl overflow-hidden">
-            <img
-              src="/portfolio/images/projects/charts/roc_curve_random_forest.png"
-              alt="Real chart: ROC curve from Random Forest evaluation, test AUC 0.784"
-              class="w-full h-48 object-contain bg-white p-3"
-              loading="lazy"
-            />
-          </div>
-          <figcaption class="px-5 py-3 text-xs text-ink-muted bg-surface-subtle border-t border-border rounded-b-2xl">
-            <strong class="text-ink block mb-0.5">ROC curve (Random Forest, AUC 0.784)</strong>
-            From <code>4_model.py</code> on the IBM HR test split. Verified benchmark; not a production claim.
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Section -->
-  <SkillsSection />
-
-  <!-- How I Work / Methodological Approach -->
-  <section id="how-i-work" class="section-padding bg-surface-subtle" aria-labelledby="approach-heading">
-    <div class="max-w-content mx-auto px-6 lg:px-10">
-      <header class="mb-12 lg:mb-16 max-w-2xl">
-        <p class="label-eyebrow mb-3">Engineering Principles</p>
-        <h2 id="approach-heading" class="font-display text-3xl lg:text-4xl font-bold text-ink mb-4">How I work</h2>
-        <p class="text-lg text-ink-secondary leading-relaxed">
-          Good engineering combines technical discipline with honest validation. I build solutions by framing the core problem, verifying data and interfaces, implementing clean architecture, and documenting operational limitations.
+      <header class="mb-12 lg:mb-14 max-w-3xl">
+        <p class="label-eyebrow">More Work</p>
+        <h2 id="repositories-heading" class="section-heading">Analytics and pipelines on GitHub</h2>
+        <p class="text-ink-secondary text-lg leading-relaxed">
+          Beyond the case studies: an e-commerce analytics product and a labor-market data pipeline, both with real source code behind them.
         </p>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-8 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-green/10 flex items-center justify-center text-accent-green mb-4">
-            <span class="font-mono text-sm font-bold">01</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-ink mb-3">Frame the problem & requirements</h3>
+        {repositories.map((repo) => (
+          <article class="card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm flex flex-col">
+            <p class="text-xs font-mono font-semibold uppercase tracking-wider text-accent-green mb-3">{repo.badge}</p>
+            <h3 class="font-display text-xl font-bold text-ink mb-3">{repo.title}</h3>
+            <p class="text-sm text-ink-secondary leading-relaxed mb-6">{repo.text}</p>
+            <div class="mt-auto pt-5 border-t border-border flex items-center justify-between gap-3">
+              <span class="text-xs font-mono text-ink-muted">{repo.stack}</span>
+              <a href={repo.href} target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-accent-green hover:underline whitespace-nowrap">
+                GitHub Repo →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytical evidence -->
+  <section id="evidence" class="section-padding bg-page" aria-labelledby="evidence-heading">
+    <div class="max-w-content mx-auto px-6 lg:px-10">
+      <header class="mb-12 lg:mb-14 max-w-3xl">
+        <p class="label-eyebrow">Empirical Evidence</p>
+        <h2 id="evidence-heading" class="section-heading">Real charts, declared dataset</h2>
+        <p class="text-ink-secondary text-lg leading-relaxed">
+          Generated by the execution scripts in the <a href="https://github.com/Yassi0022/HR-Attrition-Analysis" target="_blank" rel="noopener noreferrer" class="underline decoration-accent-green underline-offset-4 text-accent-green font-medium">HR-Attrition-Analysis</a> repository on the 1,470-record IBM HR benchmark dataset — labeled as benchmark, not production.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <figure class="card-hover bg-surface border border-border rounded-3xl shadow-sm overflow-hidden">
+          <img
+            src="/portfolio/images/projects/charts/attrition_by_overtime.png"
+            alt="Chart: attrition rate by overtime status from the IBM HR Analytics dataset"
+            class="w-full h-52 object-contain bg-white p-4"
+            loading="lazy"
+          />
+          <figcaption class="px-6 py-4 text-sm text-ink-muted bg-surface-subtle border-t border-border leading-relaxed">
+            <strong class="text-ink block mb-1">Attrition by overtime</strong>
+            Employees logging overtime leave at a markedly higher rate — the single clearest operational signal in the data.
+          </figcaption>
+        </figure>
+
+        <figure class="card-hover bg-surface border border-border rounded-3xl shadow-sm overflow-hidden">
+          <img
+            src="/portfolio/images/projects/charts/feature_importance.png"
+            alt="Chart: Random Forest feature importance for HR attrition"
+            class="w-full h-52 object-contain bg-white p-4"
+            loading="lazy"
+          />
+          <figcaption class="px-6 py-4 text-sm text-ink-muted bg-surface-subtle border-t border-border leading-relaxed">
+            <strong class="text-ink block mb-1">Feature importance (Random Forest)</strong>
+            MonthlyIncome, OverTime and Age are the top split drivers.
+          </figcaption>
+        </figure>
+
+        <figure class="card-hover bg-surface border border-border rounded-3xl shadow-sm overflow-hidden">
+          <img
+            src="/portfolio/images/projects/charts/roc_curve_random_forest.png"
+            alt="Chart: ROC curve for the Random Forest attrition model, test AUC 0.784"
+            class="w-full h-52 object-contain bg-white p-4"
+            loading="lazy"
+          />
+          <figcaption class="px-6 py-4 text-sm text-ink-muted bg-surface-subtle border-t border-border leading-relaxed">
+            <strong class="text-ink block mb-1">ROC curve (Random Forest, AUC 0.784)</strong>
+            Held-out test split. Logistic regression reaches 0.80 on the same split — both numbers are in the repo.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <SkillsSection />
+
+  <!-- How I work -->
+  <section id="how-i-work" class="section-padding bg-surface-subtle" aria-labelledby="approach-heading">
+    <div class="max-w-content mx-auto px-6 lg:px-10">
+      <header class="mb-12 lg:mb-14 max-w-3xl">
+        <p class="label-eyebrow">Engineering Principles</p>
+        <h2 id="approach-heading" class="section-heading">How I work</h2>
+        <p class="text-ink-secondary text-lg leading-relaxed">
+          Technical discipline plus honest validation: frame the problem, verify the data, build clean, document the limits.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm">
+          <p class="font-mono text-sm font-bold text-accent-green mb-4">01</p>
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Frame the problem first</h3>
           <p class="text-sm text-ink-secondary leading-relaxed">
-            I start with system requirements and concrete goals, not arbitrary tech choices. Who uses this system? What latency or reliability constraints exist? What decision will this model inform?
+            Who uses this? What decision does it inform? Requirements and concrete goals before any tech choice — the psychology background helps here more than any framework.
           </p>
         </article>
-
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-8 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-amber/10 flex items-center justify-center text-accent-amber mb-4">
-            <span class="font-mono text-sm font-bold">02</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-ink mb-3">Build with reproducible validation</h3>
+        <article class="card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm">
+          <p class="font-mono text-sm font-bold text-accent-green mb-4">02</p>
+          <h3 class="font-display text-lg font-bold text-ink mb-3">Validate honestly</h3>
           <p class="text-sm text-ink-secondary leading-relaxed">
-            Every backend API is tested with automated suites; every ML model includes cross-validation, baseline comparisons, and drift checks; every chart is backed by real execution scripts.
+            Baselines before tuning, held-out evaluation, declared datasets. If a metric cannot be traced to code or a results file, it does not get published.
           </p>
         </article>
-
-        <article class="bg-surface border border-border rounded-2xl p-6 lg:p-8 shadow-sm">
-          <div class="w-8 h-8 rounded-lg bg-accent-sage/10 flex items-center justify-center text-accent-sage mb-4">
-            <span class="font-mono text-sm font-bold">03</span>
-          </div>
-          <h3 class="font-display text-lg font-bold text-ink mb-3">Communicate caveats & trade-offs</h3>
+        <article class="card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm">
+          <p class="font-mono text-sm font-bold text-accent-green mb-4">03</p>
+          <h3 class="font-display text-lg font-bold text-ink mb-3">State the caveats</h3>
           <p class="text-sm text-ink-secondary leading-relaxed">
-            Technical clarity means being explicit about edge cases, assumptions, and operational constraints. No disguised approximations, no unverified production claims.
+            Assumptions, edge cases and operational limits written down next to the result — so a team can trust the number and know where it stops working.
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
   <ContactSection />
 </Layout>

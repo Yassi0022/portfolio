@@ -51,7 +51,7 @@ ${urls}
 }
 
 function generateRobotsTxt() {
-  const robotsTxt = `# Robots.txt for Yassi Portfolio
+  const robotsTxt = `# Robots.txt for Yassine Hatouf Portfolio
 User-agent: *
 Allow: /
 
@@ -73,3 +73,22 @@ Crawl-delay: 10
 
 generateSitemap();
 generateRobotsTxt();
+
+// Binary assets (og-image PNG, CV PDF) are stored as base64 text in src/assets
+// so they can be committed through text-only tooling; decode them into dist here.
+function emitBinaryAssets() {
+  const distDir = path.join(__dirname, '../../dist');
+  const assets = [
+    ['og-image.png.b64', 'images/og-image.png'],
+    ['Yassine_Hatouf_CV_2026.pdf.b64', 'Yassine_Hatouf_CV_2026.pdf'],
+  ];
+  for (const [src, dest] of assets) {
+    const b64 = fs.readFileSync(path.join(__dirname, '../assets', src), 'utf-8');
+    const out = path.join(distDir, dest);
+    fs.mkdirSync(path.dirname(out), { recursive: true });
+    fs.writeFileSync(out, Buffer.from(b64.replace(/\s/g, ''), 'base64'));
+    console.log(`✅ Binary asset emitted at dist/${dest}`);
+  }
+}
+
+emitBinaryAssets();

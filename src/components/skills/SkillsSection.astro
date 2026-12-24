@@ -1,42 +1,29 @@
 ---
-import { SKILL_CATEGORIES, SKILLS } from '@/data/skills';
+import { SKILL_CATEGORIES } from '@/data/skills';
 ---
 
 <section id="skills" class="section-padding bg-page" aria-labelledby="skills-heading">
   <div class="max-w-content mx-auto px-6 lg:px-10">
-    <header class="mb-14 lg:mb-20">
-      <p class="label-eyebrow mb-3">Skills & Toolkit</p>
-      <h2 id="skills-heading" class="section-heading mb-4">What I work with</h2>
-      <p class="text-ink-secondary text-lg max-w-2xl leading-relaxed">
-        A practical toolkit for data science, software engineering, and machine learning — focused on clarity, rigor, reproducibility, and reliable systems.
+    <header class="mb-12 lg:mb-14 max-w-3xl">
+      <p class="label-eyebrow">Skills &amp; Toolkit</p>
+      <h2 id="skills-heading" class="section-heading">What I work with</h2>
+      <p class="text-ink-secondary text-lg leading-relaxed">
+        The same toolkit across the CV, LinkedIn and the code above — no skill listed here that is not in a project, a thesis or the day job.
       </p>
     </header>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {SKILL_CATEGORIES.map(cat => (
-        <article class="card-surface">
+      {SKILL_CATEGORIES.map((cat) => (
+        <article class="card-hover bg-surface border border-border rounded-3xl p-7 shadow-sm">
           <h3 class="font-display text-xl font-bold text-ink mb-3">{cat.label}</h3>
-          <p class="text-sm text-ink-secondary mb-5 leading-relaxed">{cat.description || ''}</p>
-          <ul class="space-y-2.5" aria-label={`${cat.label} skills`}>
-            {SKILLS.filter(s => s.category === cat.id).map(skill => (
-              <li class="flex items-start gap-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-accent-green mt-2 shrink-0" aria-hidden="true" />
-                <div>
-                  <span class="text-sm font-medium text-ink">{skill.name}</span>
-                  <span class="text-xs text-ink-muted block">{skill.description}</span>
-                </div>
-              </li>
+          <p class="text-sm text-ink-secondary leading-relaxed mb-6">{cat.description}</p>
+          <ul class="flex flex-wrap gap-2" aria-label={`${cat.label} skills`}>
+            {cat.skills.map((skill) => (
+              <li class="chip chip-strong">{skill}</li>
             ))}
           </ul>
         </article>
       ))}
-    </div>
-
-    <div class="mt-12 lg:mt-16 p-6 bg-surface-subtle border border-border rounded-2xl">
-      <h3 class="font-display text-lg font-bold text-ink mb-3">Analytical Approach</h3>
-      <p class="text-sm text-ink-secondary leading-relaxed max-w-3xl">
-        I start with a clear business or research question, validate the data source, build reproducible analysis pipelines in Python and SQL, and present findings with charts, written context, and explicit limitations. Every result includes the assumptions behind it.
-      </p>
     </div>
   </div>
 </section>
